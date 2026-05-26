@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Editar Categoría</h1>
+<div class="card">
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label>Nombre:</label>
+                <input type="text" name="nombre" class="form-control" value="{{ categoria.nombre }}" required>
+            </div>
+            <div class="mb-3">
+                <label>Descripción:</label>
+                <textarea name="descripcion" class="form-control">{{ categoria.descripcion }}</textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Actualizar</button>
+            <a href="{{ url_for('bp_producto.categorias_index') }}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Categorías</h1>
+<a href="{{ url_for('bp_producto.categorias_create') }}" class="btn btn-primary mb-3">➕ Nueva Categoría</a>
+<a href="{{ url_for('bp_producto.index') }}" class="btn btn-secondary mb-3">← Volver a Productos</a>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+        {% for c in categorias %}
+        <tr>
+            <td>{{ c.id }}</td>
+            <td>{{ c.nombre }}</td>
+            <td>{{ c.descripcion }}</td>
+            <td>
+                <a href="{{ url_for('bp_producto.categorias_edit', id=c.id) }}" class="btn btn-warning btn-sm">✏️ Editar</a>
+                <form action="{{ url_for('bp_producto.categorias_delete', id=c.id) }}" method="POST" style="display:inline;">
+                    <button class="btn btn-danger btn-sm" onclick="return confirm('¿Eliminar?')">🗑️ Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

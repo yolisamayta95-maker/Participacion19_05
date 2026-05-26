@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="text-center">
+    <h1>Bienvenido</h1>
+    <div class="mt-4">
+        <a href="{{ url_for('bp_miembro.index') }}" class="btn btn-primary m-2">👥 Gestionar Miembros</a>
+        <a href="{{ url_for('bp_tarea.index') }}" class="btn btn-success m-2">✅ Gestionar Tareas</a>
+        <a href="{{ url_for('bp_producto.index') }}" class="btn btn-info m-2">📦 Gestionar Productos</a>
+    </div>
+</div>
+{% endblock %}
